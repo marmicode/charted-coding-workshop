@@ -14,6 +14,7 @@ const STARTER_SUFFIX = '-starter';
 const SOLUTION_SUFFIX = '-solution';
 const COOKING_BRANCH = 'cooking';
 const FOCUSED_APP = 'whiskmate';
+const VITE_CACHE_DIR = 'node_modules/.vite';
 
 export async function main(args: string[], ctx: Context) {
   const parsedArgs = parseArgs(args);
@@ -331,11 +332,36 @@ function readIfPresent(
   }
 }
 
+/**
+ * On main, each exercise tsconfig may map `@whiskmate/*` at its own source.
+ * Focusing copies `workspace/tsconfig.base.json` to the repo root, so the
+ * app mappings have to go. Otherwise they hide the root paths.
+ */
+function dropAppTsconfigPaths(
+  fileSystemAdapter: Context['fileSystemAdapter'],
+  projectDir: string,
+) {
+  const path = join(projectDir, 'tsconfig.json');
+  const content = readIfPresent(fileSystemAdapter, path);
+  if (content == null) {
+    return;
+  }
+
+  const tsconfig = JSON.parse(content);
+  if (tsconfig.compilerOptions?.paths == null) {
+    return;
+  }
+
+  delete tsconfig.compilerOptions.paths;
+  fileSystemAdapter.writeFile(path, `${JSON.stringify(tsconfig, null, 2)}\n`);
+}
+
 function focusOnProject(ctx: Context, project: string) {
   const { commandRunner, fileSystemAdapter } = ctx;
   const projectDir = join('apps', project);
 
   fileSystemAdapter.copyDirContents(join(projectDir, 'workspace'), '.');
+  dropAppTsconfigPaths(fileSystemAdapter, projectDir);
   retargetProjectJson(fileSystemAdapter, projectDir);
   retargetAppPath(
     fileSystemAdapter,
@@ -394,6 +420,7 @@ async function prepareCookingBranch(ctx: Context) {
   const {
     commandRunner,
     config: { base },
+    fileSystemAdapter,
   } = ctx;
   const branch = COOKING_BRANCH;
   await maybeWipeout(ctx);
@@ -403,6 +430,11 @@ async function prepareCookingBranch(ctx: Context) {
   commandRunner.executeCommand(`git switch ${base}`);
   commandRunner.executeCommand(`git branch -D ${branch} || exit 0`);
   commandRunner.executeCommand(`git switch -c ${branch}`);
+  /* Drop the Nx cache from the previous workspace layout. */
+  commandRunner.executeCommand('nx reset');
+  /* Drop the Vite dependency cache too: every exercise shares `apps/whiskmate`,
+   * and a stale pre-bundle from another exercise breaks browser-mode tests. */
+  fileSystemAdapter.removeDir(VITE_CACHE_DIR);
 }
 
 async function maybeWipeout(ctx: Context) {
