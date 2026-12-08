@@ -35,7 +35,7 @@ export class RecipeRepository implements RecipeRepositoryDef {
               : true,
           () =>
             maxIngredientCount != null
-              ? recipe.ingredients.length <= maxIngredientCount
+              ? recipe.ingredients.length < maxIngredientCount
               : true,
           () =>
             maxStepCount != null ? recipe.steps.length <= maxStepCount : true,
