@@ -374,6 +374,10 @@ function focusOnProject(ctx: Context, project: string) {
     project,
   );
   const focusedAppDir = join('apps', FOCUSED_APP);
+  /* Git-ignored leftovers (e.g. `.angular`, `.DS_Store`) from a previous
+   * cooking session survive `git switch` and `git clean -df`, keeping
+   * `apps/whiskmate` around, so renaming onto it would fail. */
+  fileSystemAdapter.removeDir(focusedAppDir);
   fileSystemAdapter.renameDir(projectDir, focusedAppDir);
   fileSystemAdapter.removeDir(join(focusedAppDir, 'workspace'));
 
