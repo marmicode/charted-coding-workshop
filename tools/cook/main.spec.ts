@@ -96,6 +96,20 @@ describe('cook', () => {
     });
   });
 
+  it('replaces a leftover apps/whiskmate folder', async () => {
+    const { files } = await runMain({
+      choices: { exercise: '1-recipe-search', useTdd: true },
+      files: {
+        'apps/1-recipe-search-starter/some-file.txt': '',
+        'apps/whiskmate/.angular/cache/stale.json': '{}',
+      },
+      nxJsonContent: {},
+    });
+
+    expect(files['apps/whiskmate/some-file.txt']).toBe('');
+    expect(files['apps/whiskmate/.angular/cache/stale.json']).toBeUndefined();
+  });
+
   it('copies the selected exercise workspace to the workspace root', async () => {
     const { files } = await runMain({
       choices: { exercise: '1-recipe-search', useTdd: true },
@@ -362,6 +376,11 @@ class FileSystemFake implements FileSystemAdapter {
 
   renameDir(from: string, to: string): void {
     const prefix = `${from}/`;
+    if (Object.keys(this._files).some((path) => path.startsWith(`${to}/`))) {
+      throw new Error(
+        `ENOTEMPTY: directory not empty, rename '${from}' -> '${to}'`,
+      );
+    }
     const next: Record<string, string> = {};
 
     for (const [filePath, content] of Object.entries(this._files)) {
