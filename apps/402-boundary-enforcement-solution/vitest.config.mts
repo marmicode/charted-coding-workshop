@@ -6,7 +6,7 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
-      name: '401-fast-feedback-solution',
+      name: '402-boundary-enforcement-solution',
       watch: false,
       globals: true,
       browser: {
@@ -20,7 +20,7 @@ export default mergeConfig(
       reporters: ['default'],
       coverage: {
         reportsDirectory:
-          '../../coverage/apps/401-fast-feedback-solution',
+          '../../coverage/apps/402-boundary-enforcement-solution',
         provider: 'v8',
       },
     },

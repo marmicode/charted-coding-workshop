@@ -1,5 +1,5 @@
 ---
-sidebar_label: 403. Steering Capture
+sidebar_label: 601. Steering Capture
 ---
 
 # Steering Capture
@@ -13,7 +13,7 @@ sidebar_label: 403. Steering Capture
 ## Setup
 
 ```sh
-pnpm cook start 403-steering-capture
+pnpm cook start 601-steering-capture
 ```
 
 ## 🎯 Goal

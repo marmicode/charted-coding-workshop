@@ -1,11 +1,11 @@
 {
-  "name": "403-steering-capture-starter",
+  "name": "402-boundary-enforcement-starter",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "wm",
-  "sourceRoot": "apps/403-steering-capture-starter/src",
+  "sourceRoot": "apps/402-boundary-enforcement-starter/src",
   "tags": ["type:app"],
-  "implicitDependencies": ["403-steering-capture-starter-*"],
+  "implicitDependencies": ["402-boundary-enforcement-starter-*"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -55,10 +55,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "403-steering-capture-starter:build:production"
+          "buildTarget": "402-boundary-enforcement-starter:build:production"
         },
         "development": {
-          "buildTarget": "403-steering-capture-starter:build:development"
+          "buildTarget": "402-boundary-enforcement-starter:build:development"
         }
       }
     },
@@ -69,7 +69,7 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "403-steering-capture-starter:build",
+        "buildTarget": "402-boundary-enforcement-starter:build",
         "staticFilePath": "dist/{projectRoot}/browser",
         "spa": true
       }

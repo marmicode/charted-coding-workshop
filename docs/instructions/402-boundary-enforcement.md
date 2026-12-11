@@ -1,8 +1,8 @@
 ---
-sidebar_label: 402. Architecture Feedback
+sidebar_label: 402. Boundary Enforcement
 ---
 
-# Architecture Feedback
+# Boundary Enforcement
 
 ## Prerequisites
 
@@ -13,7 +13,7 @@ sidebar_label: 402. Architecture Feedback
 ## Setup
 
 ```sh
-pnpm cook start 402-architecture-feedback
+pnpm cook start 402-boundary-enforcement
 ```
 
 The workspace is now using Nx implicit libraries and Nx eslint rules to enforce module boundaries.

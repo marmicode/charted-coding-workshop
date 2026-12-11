@@ -3,7 +3,7 @@ import angular from '@analogjs/vite-plugin-angular';
 
 export default defineConfig({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/apps/402-architecture-feedback-starter',
+  cacheDir: '../../node_modules/.vite/apps/601-steering-capture-solution',
   publicDir: 'public',
   resolve: {
     tsconfigPaths: true,

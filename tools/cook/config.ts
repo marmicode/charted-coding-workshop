@@ -22,16 +22,16 @@ const exercises: Exercise[] = [
     name: '303 - Custom Design',
   },
   {
-    id: '401-fast-feedback',
-    name: '401 - Fast Feedback',
+    id: '401-harness-hooks',
+    name: '401 - Harness Hooks',
   },
   {
-    id: '402-architecture-feedback',
-    name: '402 - Architecture Feedback',
+    id: '402-boundary-enforcement',
+    name: '402 - Boundary Enforcement',
   },
   {
-    id: '403-steering-capture',
-    name: '403 - Steering Capture',
+    id: '601-steering-capture',
+    name: '601 - Steering Capture',
   },
 ];
 

@@ -6,7 +6,7 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
-      name: '401-fast-feedback-starter',
+      name: '401-harness-hooks-starter',
       watch: false,
       globals: true,
       browser: {
@@ -20,7 +20,7 @@ export default mergeConfig(
       reporters: ['default'],
       coverage: {
         reportsDirectory:
-          '../../coverage/apps/401-fast-feedback-starter',
+          '../../coverage/apps/401-harness-hooks-starter',
         provider: 'v8',
       },
     },

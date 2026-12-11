@@ -6,7 +6,7 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
-      name: '402-architecture-feedback-starter',
+      name: '601-steering-capture-starter',
       watch: false,
       globals: true,
       browser: {
@@ -20,7 +20,7 @@ export default mergeConfig(
       reporters: ['default'],
       coverage: {
         reportsDirectory:
-          '../../coverage/apps/402-architecture-feedback-starter',
+          '../../coverage/apps/601-steering-capture-starter',
         provider: 'v8',
       },
     },

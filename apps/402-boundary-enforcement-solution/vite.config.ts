@@ -3,7 +3,7 @@ import angular from '@analogjs/vite-plugin-angular';
 
 export default defineConfig({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/apps/401-fast-feedback-starter',
+  cacheDir: '../../node_modules/.vite/apps/402-boundary-enforcement-solution',
   publicDir: 'public',
   resolve: {
     tsconfigPaths: true,

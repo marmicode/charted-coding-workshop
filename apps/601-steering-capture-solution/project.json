@@ -1,10 +1,11 @@
 {
-  "name": "401-fast-feedback-starter",
+  "name": "601-steering-capture-solution",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "wm",
-  "sourceRoot": "apps/401-fast-feedback-starter/src",
-  "tags": [],
+  "sourceRoot": "apps/601-steering-capture-solution/src",
+  "tags": ["type:app"],
+  "implicitDependencies": ["601-steering-capture-solution-*"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -54,10 +55,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "401-fast-feedback-starter:build:production"
+          "buildTarget": "601-steering-capture-solution:build:production"
         },
         "development": {
-          "buildTarget": "401-fast-feedback-starter:build:development"
+          "buildTarget": "601-steering-capture-solution:build:development"
         }
       }
     },
@@ -68,7 +69,7 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "401-fast-feedback-starter:build",
+        "buildTarget": "601-steering-capture-solution:build",
         "staticFilePath": "dist/{projectRoot}/browser",
         "spa": true
       }

@@ -3,7 +3,7 @@ import angular from '@analogjs/vite-plugin-angular';
 
 export default defineConfig({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/apps/403-steering-capture-solution',
+  cacheDir: '../../node_modules/.vite/apps/402-boundary-enforcement-starter',
   publicDir: 'public',
   resolve: {
     tsconfigPaths: true,

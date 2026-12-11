@@ -1,8 +1,8 @@
 ---
-sidebar_label: 401. Fast Feedback
+sidebar_label: 401. Harness Hooks
 ---
 
-# Fast Feedback
+# Harness Hooks
 
 ## Prerequisites
 
@@ -13,7 +13,7 @@ sidebar_label: 401. Fast Feedback
 ## Setup
 
 ```sh
-pnpm cook start 401-fast-feedback
+pnpm cook start 401-harness-hooks
 ```
 
 An eslint rule already forbids `Date` and recommends usage of `ClockAdapter` instead.

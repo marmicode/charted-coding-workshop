@@ -1,11 +1,10 @@
 {
-  "name": "403-steering-capture-solution",
+  "name": "401-harness-hooks-solution",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "wm",
-  "sourceRoot": "apps/403-steering-capture-solution/src",
-  "tags": ["type:app"],
-  "implicitDependencies": ["403-steering-capture-solution-*"],
+  "sourceRoot": "apps/401-harness-hooks-solution/src",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -55,10 +54,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "403-steering-capture-solution:build:production"
+          "buildTarget": "401-harness-hooks-solution:build:production"
         },
         "development": {
-          "buildTarget": "403-steering-capture-solution:build:development"
+          "buildTarget": "401-harness-hooks-solution:build:development"
         }
       }
     },
@@ -69,7 +68,7 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "403-steering-capture-solution:build",
+        "buildTarget": "401-harness-hooks-solution:build",
         "staticFilePath": "dist/{projectRoot}/browser",
         "spa": true
       }

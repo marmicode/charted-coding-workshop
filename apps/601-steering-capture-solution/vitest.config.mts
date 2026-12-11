@@ -6,7 +6,7 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
-      name: '403-steering-capture-solution',
+      name: '601-steering-capture-solution',
       watch: false,
       globals: true,
       browser: {
@@ -20,7 +20,7 @@ export default mergeConfig(
       reporters: ['default'],
       coverage: {
         reportsDirectory:
-          '../../coverage/apps/403-steering-capture-solution',
+          '../../coverage/apps/601-steering-capture-solution',
         provider: 'v8',
       },
     },

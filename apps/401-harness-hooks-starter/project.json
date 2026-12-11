@@ -1,11 +1,10 @@
 {
-  "name": "402-architecture-feedback-starter",
+  "name": "401-harness-hooks-starter",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "wm",
-  "sourceRoot": "apps/402-architecture-feedback-starter/src",
-  "tags": ["type:app"],
-  "implicitDependencies": ["402-architecture-feedback-starter-*"],
+  "sourceRoot": "apps/401-harness-hooks-starter/src",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -55,10 +54,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "402-architecture-feedback-starter:build:production"
+          "buildTarget": "401-harness-hooks-starter:build:production"
         },
         "development": {
-          "buildTarget": "402-architecture-feedback-starter:build:development"
+          "buildTarget": "401-harness-hooks-starter:build:development"
         }
       }
     },
@@ -69,7 +68,7 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "402-architecture-feedback-starter:build",
+        "buildTarget": "401-harness-hooks-starter:build",
         "staticFilePath": "dist/{projectRoot}/browser",
         "spa": true
       }
