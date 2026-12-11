@@ -75,13 +75,14 @@ flowchart TD
 
 ### MealPlan
 
-- Always show the seven days, Monday through Sunday, even when every day is empty.
-- A missing recipe id renders that day as empty. The weekday slot stays.
+- If there are no recipes, hide the seven days and show only an empty message.
+- If the cook opens the plan in the middle of the week, show only today and the next 6 days. Past days are hidden.
+- Moving a recipe onto a day that already has one swaps the two recipes.
 
 ### MealPlanRepository / MealPlanStore
 
 ```ts
-export type Weekday = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+export type Weekday = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
 
 /** Recipe ids per weekday, not recipe snapshots. */
 export type MealPlanSlots = Map<Weekday, string | null>;
@@ -93,15 +94,14 @@ export interface MealPlanRepository {
 
 export class MealPlanStore {
   /**
-   * Monday–Sunday map. Not a calendar week tied to dates.
-   * All seven days are present, including empty ones.
+   * Sunday–Saturday map. Not a calendar week tied to dates.
    */
   slots(): MealPlanSlots;
 
   /**
    * Stores the recipe id on that weekday.
-   * The same recipe may be planned on more than one day.
-   * Replaces the recipe if that day already has one. No confirmation dialog.
+   * Does nothing if that recipe is already planned on another day.
+   * Does nothing if that day already has a recipe. The cook must clear it first.
    */
   assign(params: { weekday: Weekday; recipeId: string }): void;
 

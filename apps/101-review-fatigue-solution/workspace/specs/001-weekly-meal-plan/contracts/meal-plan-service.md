@@ -11,7 +11,7 @@
 ## Public interface
 
 ```typescript
-export type Weekday = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+export type Weekday = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
 
 export type DaySlotStatus = 'empty' | 'assigned';
 
@@ -25,13 +25,13 @@ export interface DaySlotView {
 }
 
 export interface MealPlanServiceDef {
-  /** Reactive list of seven day slots, Monday through Sunday, including empty days. */
+  /** Reactive list of seven day slots, Sunday through Saturday, including empty days. Opening the plan mid-week shows today and the next six days. Past days are hidden. */
   readonly daySlots: Signal<readonly DaySlotView[]>;
 
   /** True when every weekday renders empty. An unknown recipe id counts as empty. */
   readonly isEmpty: Signal<boolean>;
 
-  /** Assign a recipe to a weekday. The same recipe may be planned on more than one day. Replaces the recipe if that day already has one. No-ops if recipeId is not in the collection. */
+  /** Assign a recipe to a weekday. Does nothing if that recipe is already planned on another day. Does nothing if that day already has a recipe. The cook must clear it first. Moving a recipe onto a day that already has one swaps the two recipes. No-ops if recipeId is not in the collection. */
   assignRecipe(day: Weekday, recipeId: string): void;
 
   /** Clear the assignment for a weekday. No-op if that day renders empty. */

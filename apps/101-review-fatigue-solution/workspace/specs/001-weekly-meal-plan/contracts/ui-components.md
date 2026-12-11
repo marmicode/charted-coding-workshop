@@ -23,11 +23,12 @@ MealPlanPage
 **Selector**: `wm-meal-plan-page`  
 **Route**: `/meal-plan`
 
-| Element             | `data-testid`     | Content / behavior                                             |
-| ------------------- | ----------------- | -------------------------------------------------------------- |
-| Page root           | `meal-plan-page`  | Container for weekly plan                                      |
-| Page title          | `meal-plan-title` | "Weekly Meal Plan" (or similar)                                |
-| Day slots container | `meal-plan-days`  | Always wraps seven `DaySlot` components, Monday through Sunday |
+| Element             | `data-testid`     | Content / behavior                                                                                          |
+| ------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| Page root           | `meal-plan-page`  | Container for weekly plan                                                                                   |
+| Page title          | `meal-plan-title` | "Weekly Meal Plan" (or similar)                                                                             |
+| Empty state         | `meal-plan-empty` | Shown when `isEmpty()` is true instead of the seven day slots. The slots appear after the first assignment. |
+| Day slots container | `meal-plan-days`  | Always wraps seven `DaySlot` components, Monday through Sunday                                              |
 
 ## DaySlot
 
