@@ -3,8 +3,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     projects: [
-      '**/vitest.config.{mjs,js,ts,mts}',
-      '!vitest.config.{mjs,js,ts,mts}',
+      'apps/*/vitest.config.{mjs,js,ts,mts}',
+      'tools/vitest.config.{mjs,js,ts,mts}',
     ],
   },
 });
