@@ -103,10 +103,28 @@ const antigravityDialect: HookDialect = {
       return { stdout: { decision: 'stop' } };
     }
 
-    const normalizedInput =
+    let normalizedInput: Record<string, unknown> =
       typeof rawInput['hookEventName'] === 'string'
         ? { ...rawInput, hook_event_name: rawInput['hookEventName'] }
         : rawInput;
+
+    if (_hasAntigravityToolCall(normalizedInput)) {
+      const args =
+        normalizedInput.toolCall.args !== null &&
+        typeof normalizedInput.toolCall.args === 'object'
+          ? normalizedInput.toolCall.args
+          : {};
+      normalizedInput = {
+        ...normalizedInput,
+        tool_name: normalizedInput.toolCall.name,
+        tool_input: {
+          ...args,
+          ...(typeof args['Path'] === 'string'
+            ? { file_path: args['Path'] }
+            : {}),
+        },
+      };
+    }
 
     const input = _assertHookEventName(normalizedInput, hookEventName);
     const { exitCode, output } = (await handler(input)) ?? {};
@@ -278,6 +296,22 @@ function _assertHookEventName<HOOK_EVENT_NAME extends HookEvent>(
   }
 
   return data as HookInputFor<HOOK_EVENT_NAME>;
+}
+
+function _hasAntigravityToolCall(data: Record<string, unknown>): data is Record<
+  string,
+  unknown
+> & {
+  toolCall: {
+    name?: unknown;
+    args?: Record<string, unknown> | null;
+  };
+} {
+  return (
+    'toolCall' in data &&
+    data['toolCall'] !== null &&
+    typeof data['toolCall'] === 'object'
+  );
 }
 
 function _hasCopilotToolInput(data: Record<string, unknown>): data is Record<

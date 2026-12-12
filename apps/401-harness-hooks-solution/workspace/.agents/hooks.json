@@ -6,5 +6,18 @@
         "command": "node ./hooks/eslint-on-stop.mts"
       }
     ]
+  },
+  "prettier-on-write": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/prettier-on-write.mts"
+          }
+        ]
+      }
+    ]
   }
 }
