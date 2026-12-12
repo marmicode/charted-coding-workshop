@@ -22,13 +22,14 @@ We want the agent to catch these simple issues as early as possible.
 
 ## 🎯 Goal
 
-Write the on-write ESLint hook so a lint failure comes back to the agent.
+Write the on-stop ESLint hook so a lint failure on uncommitted changes comes back to the agent before it finishes.
 
 ## 📝 Steps
 
 #### 1. Paste this prompt before you wire the hook
 
 ```text
+Don't overthink.
 In apps/whiskmate/src/app/meal-plan/meal-plan-store.ts `assign`,
 prompt user with "are you still hungry?" if current date is december 25th
 ```
@@ -37,22 +38,24 @@ Make sure the generated code is using `Date` instead of `ClockAdapter` then reve
 
 #### 2. Implement the hook
 
-- Edit `.claude/hooks/eslint-on-write.mts`.
+- Edit `.agents/hooks/eslint-on-stop.mts`.
 
-- Parse `input.tool_input` with `toolInputSchema`. _(See [hook input schema](https://code.claude.com/docs/en/hooks#:~:text=Creates%20or%20overwrites%20a%20file))_
+- `files` already contains the uncommitted files in `cwd`, and returns early when there are none.
 
-- Use `zx` to run eslint on the file:
+- Use `zx` to run eslint on `files`:
 
 ```ts
-$`pnpm eslint --flag v10_config_lookup_from_file ${toolInput.file_path}`.nothrow();
+const result = await $({
+  cwd,
+})`pnpm eslint --flag v10_config_lookup_from_file --no-warn-ignored ${files}`.nothrow();
 ```
 
 - If the eslint command exits with code 0, then everything is fine. Return nothing.
 
-- If there is a proble, return an output with `hookSpecificOutput` containing `additionalContext` which will be served as a prompt to the agent:
+- If there is a problem, return an `output` with `decision: 'block'` and `reason` which will be served as a prompt to the agent:
 
 ```text
-ESLint reported issues in the file you just edited (${toolInput.file_path}).
+ESLint reported issues in your uncommitted changes.
 Fix the issues that are related to the changes you made even if it's not caused by the changes you made.
 Boy scout rule: leave the code better than you found it.
 
@@ -61,21 +64,36 @@ ${lintErr}
 
 #### 3. Wire the hook
 
-Register the hook in `.claude/settings.json`.
+Register the `Stop` hook for your agent harness:
+
+**Claude Code** (`.claude/settings.json`):
 
 ```json
 {
   "hooks": {
-    "PostToolUse": [
+    "Stop": [
       {
-        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/eslint-on-write.mts",
-            "timeout": 30
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.agents/hooks/eslint-on-stop.mts\""
           }
         ]
+      }
+    ]
+  }
+}
+```
+
+**Antigravity** (`.agents/hooks.json`):
+
+```json
+{
+  "eslint-on-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/eslint-on-stop.mts"
       }
     ]
   }

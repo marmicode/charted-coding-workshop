@@ -1,0 +1,10 @@
+{
+  "eslint-on-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/eslint-on-stop.mts"
+      }
+    ]
+  }
+}
