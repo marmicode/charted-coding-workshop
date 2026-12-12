@@ -22,11 +22,14 @@ We want the agent to catch these simple issues as early as possible.
 
 ## 🎯 Goal
 
-Write the on-stop ESLint hook so a lint failure on uncommitted changes comes back to the agent before it finishes.
+Write two harness hooks:
+
+- A `PostToolUse` Prettier hook that automatically formats files after the agent edits or writes them.
+- A `Stop` ESLint hook so lint failures on uncommitted changes come back to the agent before it finishes.
 
 ## 📝 Steps
 
-#### 1. Paste this prompt before you wire the hook
+#### 1. Paste this prompt before you wire the hooks
 
 ```text
 Don't overthink.
@@ -36,41 +39,54 @@ prompt user with "are you still hungry?" if current date is december 25th
 
 Make sure the generated code is using `Date` instead of `ClockAdapter` then revert the change.
 
-#### 2. Implement the hook
+#### 2. Implement the `PostToolUse` Prettier hook
+
+- Edit `.agents/hooks/prettier-on-write.mts`.
+
+- `cwd` and `toolInput` (parsed with `toolInputSchema` to extract `file_path`) are already available.
+
+- Call `_formatFile({ cwd, filePath: toolInput.file_path })` to format the modified file with Prettier.
+
+#### 3. Implement the `Stop` ESLint hook
 
 - Edit `.agents/hooks/eslint-on-stop.mts`.
 
-- `files` already contains the uncommitted files in `cwd`, and returns early when there are none.
+- `files` already contains the uncommitted files in `cwd`.
 
-- Use `zx` to run eslint on `files`:
+- Call `_lintFiles({ cwd, files })` to lint the uncommitted files. It returns `{ ok: true }` when there are no files or no lint errors, and `{ ok: false, error }` otherwise.
 
-```ts
-const result = await $({
-  cwd,
-})`pnpm eslint --flag v10_config_lookup_from_file --no-warn-ignored ${files}`.nothrow();
-```
+- If `result.ok` is `true`, then everything is fine. Return nothing.
 
-- If the eslint command exits with code 0, then everything is fine. Return nothing.
-
-- If there is a problem, return an `output` with `decision: 'block'` and `reason` which will be served as a prompt to the agent:
+- Otherwise, return an `output` with `decision: 'block'` and `reason` which will be served as a prompt to the agent:
 
 ```text
 ESLint reported issues in your uncommitted changes.
 Fix the issues that are related to the changes you made even if it's not caused by the changes you made.
 Boy scout rule: leave the code better than you found it.
 
-${lintErr}
+${result.error}
 ```
 
-#### 3. Wire the hook
+#### 4. Wire the hooks
 
-Register the `Stop` hook for your agent harness:
+Register both hooks for your agent harness:
 
 **Claude Code** (`.claude/settings.json`):
 
 ```json
 {
   "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.agents/hooks/prettier-on-write.mts\""
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
@@ -96,8 +112,21 @@ Register the `Stop` hook for your agent harness:
         "command": "node ./hooks/eslint-on-stop.mts"
       }
     ]
+  },
+  "prettier-on-write": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/prettier-on-write.mts"
+          }
+        ]
+      }
+    ]
   }
 }
 ```
 
-#### 4. Try the prompt again in a new session
+#### 5. Try the prompt again in a new session
