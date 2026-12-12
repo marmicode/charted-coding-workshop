@@ -29,10 +29,6 @@ const exercises: Exercise[] = [
     id: '402-boundary-enforcement',
     name: '402 - Boundary Enforcement',
   },
-  {
-    id: '601-steering-capture',
-    name: '601 - Steering Capture',
-  },
 ];
 
 export const config: Config = {
