@@ -29,6 +29,10 @@ const exercises: Exercise[] = [
     id: '402-boundary-enforcement',
     name: '402 - Boundary Enforcement',
   },
+  {
+    id: '601-compound-engineering',
+    name: '601 - Compound Engineering',
+  },
 ];
 
 export const config: Config = {
