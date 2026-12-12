@@ -53,4 +53,5 @@ tmp
 vitest.config.*.timestamp*
 .vitest-attachments
 
+.compound
 .traces
