@@ -16,7 +16,7 @@ sidebar_label: 401. Harness Hooks
 pnpm cook start 401-harness-hooks
 ```
 
-An eslint rule already forbids `Date` and recommends usage of `ClockAdapter` instead.
+An ESLint rule already forbids `Date` and recommends usage of `ClockAdapter` instead.
 
 We want the agent to catch these simple issues as early as possible.
 
@@ -37,7 +37,7 @@ In apps/whiskmate/src/app/meal-plan/meal-plan-store.ts `assign`,
 prompt user with "are you still hungry?" if current date is december 25th
 ```
 
-Make sure the generated code is using `Date` instead of `ClockAdapter` then revert the change.
+Make sure the generated code uses `Date` instead of `ClockAdapter`, then revert the change.
 
 #### 2. Implement the `PostToolUse` Prettier hook
 

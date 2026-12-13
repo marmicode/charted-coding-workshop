@@ -62,4 +62,4 @@ npx skills add angular/skills
 
 #### 4. Note which skill reference files the agent opened.
 
-Compare the transcript with round 1.
+Compare the transcript with Round 1.

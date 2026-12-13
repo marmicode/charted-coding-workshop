@@ -20,7 +20,7 @@ The design doc is already at `design-docs/001-weekly-meal-plan.md`. There is no 
 
 ## 🎯 Goal
 
-Implement the meal plan using charted coding skills.
+Implement the meal plan using Charted Coding skills.
 
 **The goal is to try and feel the right step granularity.**
 

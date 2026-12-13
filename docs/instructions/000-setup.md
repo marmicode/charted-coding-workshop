@@ -10,10 +10,10 @@ https://git-scm.com/downloads
 Make sure to pick a git version `>= 2.23`
 :::
 
-### Install NodeJS `>=24.0.0`
+### Install Node.js `>=24.0.0`
 
 :::warning
-Make sure to pick a NodeJS version `>=24.0.0`
+Make sure to pick a Node.js version `>=24.0.0`
 :::
 
 https://nodejs.org/en/download

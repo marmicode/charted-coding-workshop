@@ -16,11 +16,11 @@ sidebar_label: 402. Boundary Enforcement
 pnpm cook start 402-boundary-enforcement
 ```
 
-The workspace is now using Nx implicit libraries and Nx eslint rules to enforce module boundaries.
+The workspace is now using Nx implicit libraries and Nx ESLint rules to enforce module boundaries.
 
 ## 🎯 Goal
 
-Configure
+Configure Nx module boundary rules so `type:ui` modules cannot import `type:infra` modules, letting the `Stop` ESLint hook catch architectural violations automatically.
 
 ## 📝 Steps
 
@@ -30,7 +30,7 @@ Configure
 In apps/whiskmate/src/app/recipe/ui-search/recipe-filter.ng.ts inject `RecipeRepository` and load categories for the dropdown.
 ```
 
-Make sure the generated code is importing `RecipeRepository` within `recipe-filter.ng.ts` component then revert the change.
+Make sure the generated code imports `RecipeRepository` in `recipe-filter.ng.ts`, then revert the change.
 
 #### 2. Fill `tools/eslint/dep-constraints.mts`.
 

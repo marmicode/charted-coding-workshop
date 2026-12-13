@@ -35,7 +35,7 @@ npx skills add anthropics/skills --skill skill-creator
 ```
 
 :::warning
-Exceptionally, add the following to your prompt to avoid pollution by the workshop's specific instructions, skills, etc...
+Exceptionally, add the following to your prompt to avoid pollution by the workshop's specific instructions, skills, etc.
 
 ```text
 Create this skill from scratch, using only the information in this prompt

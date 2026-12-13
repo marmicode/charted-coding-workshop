@@ -32,7 +32,8 @@ You have **10 minutes** to find contradictions in the documents you are assigned
 - Do not open the other packet.
 - Do not use an agent.
 - Do not search across the other group's files.
-  :::
+
+:::
 
 #### 2. Stop when the clock runs out.
 
