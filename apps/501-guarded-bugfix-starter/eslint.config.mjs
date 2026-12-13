@@ -28,7 +28,11 @@ export default [
   },
   {
     files: ['**/*.ts'],
-    ignores: ['**/src/app/shared/infra/clock-adapter.ts'],
+    ignores: [
+      '**/src/app/shared/infra/clock-adapter.ts',
+      '**/*.spec.ts',
+      '**/*.test.ts',
+    ],
     rules: {
       'no-restricted-globals': [
         'error',

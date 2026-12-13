@@ -50,4 +50,25 @@ describe(MealPlanDay.name, () => {
 
     expect(emitted).toBe(1);
   });
+
+  it('highlights the day when it is today', async () => {
+    const fixture = TestBed.createComponent(MealPlanDay);
+    fixture.componentRef.setInput('weekday', 'sunday');
+    fixture.componentRef.setInput('recipe', null);
+    fixture.componentRef.setInput('isToday', true);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.classList.contains('today')).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Today');
+  });
+
+  it('does not highlight the day by default', async () => {
+    const fixture = TestBed.createComponent(MealPlanDay);
+    fixture.componentRef.setInput('weekday', 'sunday');
+    fixture.componentRef.setInput('recipe', null);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.classList.contains('today')).toBe(false);
+    expect(fixture.nativeElement.textContent).not.toContain('Today');
+  });
 });

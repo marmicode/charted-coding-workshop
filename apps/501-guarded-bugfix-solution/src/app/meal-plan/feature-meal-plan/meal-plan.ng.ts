@@ -15,6 +15,7 @@ import { WEEKDAYS, type Weekday } from '@whiskmate/shared/model';
       <wm-meal-plan-day
         [weekday]="day.weekday"
         [recipe]="day.recipe"
+        [isToday]="day.weekday === today()"
         (remove)="onRemove(day.weekday)"
       />
     }
@@ -43,6 +44,8 @@ export class MealPlan {
         }),
       ),
   });
+
+  today = computed(() => this._store.today());
 
   days = computed(() => {
     if (this._resolvedDays.hasValue()) {

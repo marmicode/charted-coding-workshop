@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { describe, it, vi } from 'vitest';
 import { RECIPES } from '@whiskmate/recipe/infra';
 import { MealPlanStore } from '@whiskmate/shared-meal-plan/domain';
-import { LocalStorage } from '@whiskmate/shared/infra';
+import { ClockAdapter, LocalStorage } from '@whiskmate/shared/infra';
 import { MealPlan } from './meal-plan.ng';
 
 const WEEKDAYS = [
@@ -18,6 +18,18 @@ const WEEKDAYS = [
 const shakshuka = RECIPES.find((recipe) => recipe.name === 'Shakshuka');
 if (shakshuka == null) {
   throw new Error('Catalog must include Shakshuka.');
+}
+
+class FakeClockAdapter implements ClockAdapter {
+  private readonly _now: Date;
+
+  constructor(now: Date) {
+    this._now = now;
+  }
+
+  now(): Date {
+    return this._now;
+  }
 }
 
 class MemoryStorage implements LocalStorage {
@@ -111,4 +123,27 @@ describe(MealPlan.name, () => {
       'no recipe is planned',
     );
   });
+
+  it.each([
+    { date: new Date(2026, 2, 1), expectedWeekday: 'Sunday' },
+    { date: new Date(2026, 2, 2), expectedWeekday: 'Monday' },
+  ])(
+    'highlights only $expectedWeekday as today',
+    async ({ date, expectedWeekday }) => {
+      TestBed.resetTestingModule();
+      TestBed.overrideProvider(LocalStorage, { useValue: new MemoryStorage() });
+      TestBed.overrideProvider(ClockAdapter, {
+        useValue: new FakeClockAdapter(date),
+      });
+      const fixture = TestBed.createComponent(MealPlan);
+      await fixture.whenStable();
+
+      const highlightedDays = dayElements(fixture).filter((day) =>
+        day.textContent?.includes('Today'),
+      );
+      expect(highlightedDays).toHaveLength(1);
+      expect(highlightedDays[0]?.textContent).toContain(expectedWeekday);
+      expect(highlightedDays[0]?.classList.contains('today')).toBe(true);
+    },
+  );
 });

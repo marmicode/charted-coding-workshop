@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { LocalStorage } from '@whiskmate/shared/infra';
-import type { Weekday } from '@whiskmate/shared/model';
+import { ClockAdapter, LocalStorage } from '@whiskmate/shared/infra';
+import { WEEKDAYS, type Weekday } from '@whiskmate/shared/model';
 
 const MEAL_PLAN_STORAGE_KEY = 'whiskmate:meal-plan';
 const EMPTY_ASSIGNMENTS: WeekdayAssignments = {
@@ -22,20 +22,19 @@ export type WeekdayAssignments = Record<Weekday, string | null>;
 
 @Injectable({ providedIn: 'root' })
 export class MealPlanStore {
+  private readonly _clock = inject(ClockAdapter);
   private readonly _localStorage = inject(LocalStorage);
   private readonly _assignments = signal(this._load());
+
+  today(): Weekday {
+    return WEEKDAYS[(this._clock.now().getDay() + 6) % 7];
+  }
 
   assignments(): WeekdayAssignments {
     return this._assignments();
   }
 
-  assign({
-    weekday,
-    recipeId,
-  }: {
-    weekday: Weekday;
-    recipeId: string;
-  }): void {
+  assign({ weekday, recipeId }: { weekday: Weekday; recipeId: string }): void {
     this._assignments.update((assignments) => ({
       ...assignments,
       [weekday]: recipeId,
