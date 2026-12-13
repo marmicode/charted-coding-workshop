@@ -7,6 +7,14 @@
       }
     ]
   },
+  "vitest-on-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/vitest-on-stop.mts"
+      }
+    ]
+  },
   "prettier-on-write": {
     "PostToolUse": [
       {

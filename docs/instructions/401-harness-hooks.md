@@ -22,10 +22,11 @@ We want the agent to catch these simple issues as early as possible.
 
 ## 🎯 Goal
 
-Write two harness hooks:
+Write three harness hooks:
 
 - A `PostToolUse` Prettier hook that automatically formats files after the agent edits or writes them.
 - A `Stop` ESLint hook so lint failures on uncommitted changes come back to the agent before it finishes.
+- A `Stop` Vitest hook so failing tests on uncommitted changes come back to the agent before it finishes.
 
 ## 📝 Steps
 
@@ -67,9 +68,28 @@ Boy scout rule: leave the code better than you found it.
 ${result.error}
 ```
 
-#### 4. Wire the hooks
+#### 4. Implement the `Stop` Vitest hook
 
-Register both hooks for your agent harness:
+- Edit `.agents/hooks/vitest-on-stop.mts`.
+
+- `cwd` is already available.
+
+- Call `_runTests({ cwd })` to run the Vitest tests affected by your uncommitted changes (`vitest run --changed`). It returns `{ ok: true }` when no affected tests fail, and `{ ok: false, error }` otherwise.
+
+- If `result.ok` is `true`, then everything is fine. Return nothing.
+
+- Otherwise, return an `output` with `decision: 'block'` and `reason` which will be served as a prompt to the agent:
+
+```text
+Vitest reported failing tests in your uncommitted changes.
+Fix the failing tests before finishing.
+
+${result.error}
+```
+
+#### 5. Wire the hooks
+
+Register all three hooks for your agent harness:
 
 **Claude Code** (`.claude/settings.json`):
 
@@ -93,6 +113,10 @@ Register both hooks for your agent harness:
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.agents/hooks/eslint-on-stop.mts\""
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.agents/hooks/vitest-on-stop.mts\""
           }
         ]
       }
@@ -113,6 +137,14 @@ Register both hooks for your agent harness:
       }
     ]
   },
+  "vitest-on-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/vitest-on-stop.mts"
+      }
+    ]
+  },
   "prettier-on-write": {
     "PostToolUse": [
       {
@@ -129,4 +161,4 @@ Register both hooks for your agent harness:
 }
 ```
 
-#### 5. Try the prompt again in a new session
+#### 6. Try the prompt again in a new session

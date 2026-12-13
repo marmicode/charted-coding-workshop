@@ -51,6 +51,7 @@ Thumbs.db
 tmp
 
 vitest.config.*.timestamp*
+.vitest
 .vitest-attachments
 __screenshots__/
 
