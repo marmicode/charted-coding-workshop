@@ -17,10 +17,12 @@ pnpm cook start 402-boundary-enforcement
 ```
 
 The workspace is now using Nx implicit libraries and Nx ESLint rules to enforce module boundaries.
+The workspace hooks have also been upgraded from `401`'s standalone Prettier, ESLint, and Vitest scripts to a single `Stop` hook (`.agents/hooks/verify-on-stop.mts`) that runs `nx format --base HEAD` followed by `nx affected --base HEAD -t lint,test`.
+This runs formatting, linting, and tests once at the end through Nx, gaining task caching and untracked-file support automatically.
 
 ## 🎯 Goal
 
-Configure Nx module boundary rules so `type:ui` modules cannot import `type:infra` modules, letting the `Stop` ESLint hook catch architectural violations automatically.
+Configure Nx module boundary rules so `type:ui` modules cannot import `type:infra` modules, letting the Nx `Stop` hook catch architectural violations automatically.
 
 ## 📝 Steps
 

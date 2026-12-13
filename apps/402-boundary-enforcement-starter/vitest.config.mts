@@ -17,7 +17,7 @@ export default mergeConfig(
       },
       include: ['{src,tests}/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
       setupFiles: ['src/test-setup.ts'],
-      reporters: ['default'],
+      reporters: [process.env['VITEST_REPORTER'] ?? 'default'],
       coverage: {
         reportsDirectory:
           '../../coverage/apps/402-boundary-enforcement-starter',

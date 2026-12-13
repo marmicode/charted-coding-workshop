@@ -434,6 +434,11 @@ function focusOnProject(ctx: Context, project: string) {
       fileSystemAdapter.removeDir(join(appsFolder, folder));
     }
   }
+  /* Format cook-rewritten config files so `nx format --base HEAD` does not
+   * dirty `nx.json` / `tsconfig.base.json` on the first Stop hook run. */
+  commandRunner.executeCommand(
+    'prettier --write --no-error-on-unmatched-pattern nx.json tsconfig.base.json apps/whiskmate/project.json apps/whiskmate/tsconfig.json apps/whiskmate/vite.config.ts apps/whiskmate/vitest.config.mts',
+  );
   commandRunner.executeCommand(`git add .`);
   commandRunner.executeCommand(`git commit -m "feat: ✨ focus on ${project}"`, {
     env: {
