@@ -16,7 +16,7 @@ sidebar_label: 502. Visual Proof
 pnpm cook start 502-visual-proof
 ```
 
-The Meal Plan "Today" badge bug from `501` is already fixed in this workspace (`MealPlanStore.today()` using `ClockAdapter`).
+The Meal Plan "Today" badge bug from `501` is already fixed in this workspace.
 
 ## 🎯 Goal
 
@@ -52,7 +52,7 @@ Record an annotated proof video under .proofs/ showing that the Meal Plan "Today
 
 Watch what the agent figures out on its own using the skill and codebase:
 
-- **Context discovery:** It reads `meal-plan-store.ts` and its tests to see the Sunday/Monday edge cases from `501`.
+- **Context discovery:** It reads the `501` fix and its tests to find the edge cases worth showing.
 - **Deterministic dates:** It pins the browser clock (e.g. `page.clock.setFixedTime(...)`) so the proof is reproducible regardless of what day you run it.
 - **Annotated screencast:** It uses Playwright's `page.screencast` primitives (`showChapter`, `showOverlay`, bounding-box highlights, or `video-show-actions`) to narrate each step for a human reviewer.
 

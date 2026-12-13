@@ -37,25 +37,19 @@ Paste the bug report using `/bug-research`:
 Review the generated handoff file under `.bugs/<slug>.md`:
 
 - Confirm no production files were modified (`git status`).
-- Check the root cause (`WEEKDAYS[new Date().getDay()]` in `meal-plan-day.ng.ts` behind a legacy `eslint-disable` comment).
-- Compare the proposed fix options (e.g. a quick in-place patch vs. moving `today()` to `MealPlanStore` with `ClockAdapter` and passing `[isToday]` into `MealPlanDay`).
+- Check the root cause and compare the proposed fix options.
 
 #### 2. Apply the fix in a fresh session (`/bug-fix`)
 
-Clear or open a new session, pass the handoff path, and pick the clean architectural option:
+Clear or open a new session, then pass the handoff path and the option you picked:
 
 ```text
-/bug-fix .bugs/<slug>.md — apply the recommended option (remove the legacy Date usage and eslint-disable comment).
+/bug-fix .bugs/<slug>.md — apply the recommended option.
 ```
 
-Watch the harness and skill work together:
-
-- **Red first:** `/bug-fix` writes a failing test using a fake `ClockAdapter` and confirms it fails for the reported symptom before changing production code.
-- **Guardrails in action:** If the agent keeps `new Date()`, the `Stop` hook blocks it via `no-restricted-globals`. If it tries to inject `ClockAdapter` directly into `meal-plan/ui/meal-plan-day.ng.ts`, the `Stop` hook blocks it via `@nx/enforce-module-boundaries` (`type:ui` cannot import `type:infra`).
-- **Clean resolution:** `MealPlanStore` (`domain`) computes `today()` via `ClockAdapter`, and `MealPlanDay` (`ui`) stays pure with an `isToday` input.
+Watch how the skill and the harness hooks work together.
 
 #### 3. Review the proof and diff
 
-- Read the `## Fix Log` appended to `.bugs/<slug>.md` — notice how the verbatim Red/Green proof reduces review fatigue.
-- Confirm both Sunday (`getDay() === 0`) and Monday (`getDay() === 1`) are covered by tests using a fake `ClockAdapter`.
-- Check `git diff` to verify no `eslint-disable` comments or global `Date` mocks remain.
+- Read the `## Fix Log` in `.bugs/<slug>.md`: does the Red/Green proof make the fix easier to trust?
+- Check `git diff`.
