@@ -333,27 +333,61 @@ function readIfPresent(
 }
 
 /**
- * On main, each exercise tsconfig may map `@whiskmate/*` at its own source.
- * Focusing copies `workspace/tsconfig.base.json` to the repo root, so the
- * app mappings have to go. Otherwise they hide the root paths.
+ * On main, each exercise tsconfig may map `@whiskmate/*` at its own source so
+ * tests and builds work for every exercise side by side.
+ * Focusing hoists those mappings into root `tsconfig.base.json` (retargeted at
+ * `apps/whiskmate`) and removes them from the app's `tsconfig.json`, so
+ * `@nx/enforce-module-boundaries` and TypeScript share one source of truth.
  */
-function dropAppTsconfigPaths(
+function hoistAppTsconfigPaths(
   fileSystemAdapter: Context['fileSystemAdapter'],
   projectDir: string,
 ) {
-  const path = join(projectDir, 'tsconfig.json');
-  const content = readIfPresent(fileSystemAdapter, path);
-  if (content == null) {
+  const appTsconfigPath = join(projectDir, 'tsconfig.json');
+  const appContent = readIfPresent(fileSystemAdapter, appTsconfigPath);
+  if (appContent == null) {
     return;
   }
 
-  const tsconfig = JSON.parse(content);
-  if (tsconfig.compilerOptions?.paths == null) {
+  const appTsconfig = JSON.parse(appContent);
+  const appPaths = appTsconfig.compilerOptions?.paths as
+    | Record<string, string[]>
+    | undefined;
+  if (appPaths == null) {
     return;
   }
 
-  delete tsconfig.compilerOptions.paths;
-  fileSystemAdapter.writeFile(path, `${JSON.stringify(tsconfig, null, 2)}\n`);
+  delete appTsconfig.compilerOptions.paths;
+  fileSystemAdapter.writeFile(
+    appTsconfigPath,
+    `${JSON.stringify(appTsconfig, null, 2)}\n`,
+  );
+
+  const baseTsconfigPath = 'tsconfig.base.json';
+  const baseContent = readIfPresent(fileSystemAdapter, baseTsconfigPath);
+  if (baseContent == null) {
+    return;
+  }
+
+  const baseTsconfig = JSON.parse(baseContent);
+  const hoistedPaths = Object.fromEntries(
+    Object.entries(appPaths).map(([alias, targets]) => [
+      alias,
+      targets.map((target) => `./${join('apps', FOCUSED_APP, target)}`),
+    ]),
+  );
+
+  baseTsconfig.compilerOptions = {
+    ...baseTsconfig.compilerOptions,
+    paths: {
+      ...baseTsconfig.compilerOptions?.paths,
+      ...hoistedPaths,
+    },
+  };
+  fileSystemAdapter.writeFile(
+    baseTsconfigPath,
+    `${JSON.stringify(baseTsconfig, null, 2)}\n`,
+  );
 }
 
 function focusOnProject(ctx: Context, project: string) {
@@ -361,7 +395,7 @@ function focusOnProject(ctx: Context, project: string) {
   const projectDir = join('apps', project);
 
   fileSystemAdapter.copyDirContents(join(projectDir, 'workspace'), '.');
-  dropAppTsconfigPaths(fileSystemAdapter, projectDir);
+  hoistAppTsconfigPaths(fileSystemAdapter, projectDir);
   retargetProjectJson(fileSystemAdapter, projectDir);
   retargetAppPath(
     fileSystemAdapter,

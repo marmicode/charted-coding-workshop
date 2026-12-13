@@ -166,8 +166,12 @@ describe('cook', () => {
             strict: true,
           },
         }),
-        'apps/1-recipe-search-starter/workspace/tsconfig.base.json':
-          '{ "paths": { "@x": ["./apps/whiskmate/src/app/index.ts"] } }',
+        'tsconfig.base.json': JSON.stringify({
+          compilerOptions: {
+            rootDir: '.',
+            paths: {},
+          },
+        }),
         'apps/2-test-double-starter/project.json':
           '{"name":"2-test-double-starter"}',
       },
@@ -186,18 +190,22 @@ describe('cook', () => {
     expect(files['apps/whiskmate/vitest.config.mts']).toBe(
       "name: '1-recipe-search-starter',\ncoverage: '../../coverage/apps/whiskmate'",
     );
-    expect(files['tsconfig.base.json']).toBe(
-      '{ "paths": { "@x": ["./apps/whiskmate/src/app/index.ts"] } }',
-    );
+    expect(JSON.parse(files['tsconfig.base.json'])).toEqual({
+      compilerOptions: {
+        rootDir: '.',
+        paths: {
+          '@whiskmate/recipe/infra': [
+            './apps/whiskmate/src/app/recipe/infra/index.ts',
+          ],
+        },
+      },
+    });
     expect(JSON.parse(files['apps/whiskmate/tsconfig.json'])).toEqual({
       extends: '../../tsconfig.base.json',
       compilerOptions: {
         strict: true,
       },
     });
-    expect(
-      files['apps/whiskmate/workspace/tsconfig.base.json'],
-    ).toBeUndefined();
     expect(files['apps/2-test-double-starter/project.json']).toBeUndefined();
     expect(JSON.parse(files['nx.json']).defaultProject).toBe(
       '1-recipe-search-starter',
