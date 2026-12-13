@@ -1,9 +1,9 @@
 {
-  "name": "303-custom-design-solution",
+  "name": "303-skill-authoring-solution",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "wm",
-  "sourceRoot": "apps/303-custom-design-solution/src",
+  "sourceRoot": "apps/303-skill-authoring-solution/src",
   "tags": [],
   "targets": {
     "build": {
@@ -54,10 +54,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "303-custom-design-solution:build:production"
+          "buildTarget": "303-skill-authoring-solution:build:production"
         },
         "development": {
-          "buildTarget": "303-custom-design-solution:build:development"
+          "buildTarget": "303-skill-authoring-solution:build:development"
         }
       }
     },
@@ -68,7 +68,7 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "303-custom-design-solution:build",
+        "buildTarget": "303-skill-authoring-solution:build",
         "staticFilePath": "dist/{projectRoot}/browser",
         "spa": true
       }

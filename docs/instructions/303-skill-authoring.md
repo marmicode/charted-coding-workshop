@@ -1,8 +1,8 @@
 ---
-sidebar_label: 303. Custom Design
+sidebar_label: 303. Skill Authoring
 ---
 
-# Custom Design
+# Skill Authoring
 
 ## Prerequisites
 
@@ -13,7 +13,7 @@ sidebar_label: 303. Custom Design
 ## Setup
 
 ```sh
-pnpm cook start 303-custom-design
+pnpm cook start 303-skill-authoring
 ```
 
 ## 🎯 Goal

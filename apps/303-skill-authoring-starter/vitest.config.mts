@@ -6,7 +6,7 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
-      name: '303-custom-design-solution',
+      name: '303-skill-authoring-starter',
       watch: false,
       globals: true,
       browser: {
@@ -20,7 +20,7 @@ export default mergeConfig(
       reporters: ['default'],
       coverage: {
         reportsDirectory:
-          '../../coverage/apps/303-custom-design-solution',
+          '../../coverage/apps/303-skill-authoring-starter',
         provider: 'v8',
       },
     },

@@ -18,8 +18,8 @@ const exercises: Exercise[] = [
     name: '302 - Charted Implementation',
   },
   {
-    id: '303-custom-design',
-    name: '303 - Custom Design',
+    id: '303-skill-authoring',
+    name: '303 - Skill Authoring',
   },
   {
     id: '401-harness-hooks',
