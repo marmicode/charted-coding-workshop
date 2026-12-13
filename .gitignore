@@ -52,6 +52,7 @@ tmp
 
 vitest.config.*.timestamp*
 .vitest-attachments
+__screenshots__/
 
 .bugs
 .compound
