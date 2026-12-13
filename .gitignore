@@ -56,4 +56,6 @@ __screenshots__/
 
 .bugs
 .compound
+.playwright-cli/
+.proofs
 .traces
