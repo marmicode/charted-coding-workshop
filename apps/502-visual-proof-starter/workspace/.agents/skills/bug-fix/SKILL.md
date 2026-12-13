@@ -1,6 +1,6 @@
 ---
 name: bug-fix
-description: Applies a chosen fix from a bug-research handoff doc (.bugs/<slug>.md) using Red → Green TDD, verifying a failing regression test first, applying the minimal fix cleanly under project lint/boundary rules, and appending Red/Green proof to the handoff's Fix Log. Use when implementing a researched bug fix.
+description: Applies a chosen fix from a bug-research handoff doc (.bugs/<slug>.md) using Red → Green TDD, verifying a failing regression test first, and appending Red/Green proof to the handoff's Fix Log. Use when implementing a researched bug fix.
 ---
 
 # Bug Fix
