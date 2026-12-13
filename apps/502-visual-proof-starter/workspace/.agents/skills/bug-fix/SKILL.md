@@ -16,13 +16,7 @@ Apply a chosen fix from a `bug-research` handoff with **verifiable Red → Green
 
 1. **Read the handoff.** Confirm `status: confirmed` and verify the `path:line` references still match the code.
 2. **Red — write a failing regression test first.**
-   - Test the **expected user-visible behavior**, not implementation details.
-   - Follow project conventions (use fakes for infrastructure adapters like `ClockAdapter` / `LocalStorage` instead of mocking globals).
-   - Run the test and confirm it **fails for the bug's symptom** (not a compile or setup error). If it passes unexpectedly, stop and report.
 3. **Green — apply the chosen fix.**
-   - Make the smallest clean change that implements the chosen option.
-   - Satisfy all linter and architecture/boundary rules without adding `eslint-disable` bypasses.
-   - Re-run the regression test, then run the broader relevant test suite and linter to verify no regressions.
 4. **Record proof in `.bugs/<slug>.md`.** Replace the empty `## Fix Log` section with a short verbatim record and set `status: fixed` in the frontmatter:
 
 ````markdown
