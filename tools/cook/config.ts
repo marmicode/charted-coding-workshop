@@ -30,6 +30,10 @@ const exercises: Exercise[] = [
     name: '402 - Boundary Enforcement',
   },
   {
+    id: '501-guarded-bugfix',
+    name: '501 - Guarded Bugfix',
+  },
+  {
     id: '601-compound-engineering',
     name: '601 - Compound Engineering',
   },
