@@ -54,6 +54,9 @@ export class FileSystemAdapter {
   /**
    * Copies the contents of `source` into `destination`.
    * A missing source is a no-op so exercises without a workspace still focus.
+   * Symlinks are copied verbatim: by default `cpSync` resolves relative links
+   * to absolute paths into `source`, which breaks once `source` is removed
+   * (e.g. `.claude/skills/*` -> `../../.agents/skills/*`).
    */
   copyDirContents(source: string, destination: string): void {
     if (!existsSync(source)) {
@@ -65,6 +68,7 @@ export class FileSystemAdapter {
       cpSync(join(source, entry), join(destination, entry), {
         recursive: true,
         force: true,
+        verbatimSymlinks: true,
       });
     }
   }
