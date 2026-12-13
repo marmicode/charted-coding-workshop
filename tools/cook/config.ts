@@ -34,6 +34,10 @@ const exercises: Exercise[] = [
     name: '501 - Guarded Bugfix',
   },
   {
+    id: '502-visual-proof',
+    name: '502 - Visual Proof',
+  },
+  {
     id: '601-compound-engineering',
     name: '601 - Compound Engineering',
   },
