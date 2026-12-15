@@ -22,7 +22,7 @@ function injectCurrentUser(storage: LocalStorage): CurrentUser {
 }
 
 describe(CurrentUser.name, () => {
-  it.todo('signs in and remembers the user after reload', () => {
+  it('signs in and remembers the user after reload', () => {
     const storage = new MemoryStorage();
     const currentUser = injectCurrentUser(storage);
 
