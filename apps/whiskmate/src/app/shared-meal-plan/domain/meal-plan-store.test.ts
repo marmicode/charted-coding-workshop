@@ -27,6 +27,10 @@ class MemoryStorage implements LocalStorage {
   getItem(key: string): string | null {
     return this.items.get(key) ?? null;
   }
+
+  removeItem(key: string): void {
+    this.items.delete(key);
+  }
 }
 
 describe(MealPlanStore.name, () => {

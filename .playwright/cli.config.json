@@ -1,0 +1,7 @@
+{
+  "browser": {
+    "contextOptions": {
+      "storageState": ".playwright-storage/auth.json"
+    }
+  }
+}

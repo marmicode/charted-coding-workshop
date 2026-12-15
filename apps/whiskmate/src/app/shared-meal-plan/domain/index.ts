@@ -1,4 +1,1 @@
-export {
-  MealPlanStore,
-  type WeekdayAssignments,
-} from './meal-plan-store';
+export { MealPlanStore, type WeekdayAssignments } from './meal-plan-store';

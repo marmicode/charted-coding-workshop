@@ -4,8 +4,15 @@ import {
   adminGuard,
   adminRouterHelper,
 } from '@whiskmate/admin/feature-admin';
-import { MealPlan, mealPlanRouterHelper } from '@whiskmate/meal-plan/feature-meal-plan';
-import { RecipeSearch, recipeRouterHelper } from '@whiskmate/recipe/feature-search';
+import { Signin, signinRouterHelper } from '@whiskmate/authz/feature-signin';
+import {
+  MealPlan,
+  mealPlanRouterHelper,
+} from '@whiskmate/meal-plan/feature-meal-plan';
+import {
+  RecipeSearch,
+  recipeRouterHelper,
+} from '@whiskmate/recipe/feature-search';
 
 export const appRoutes: Route[] = [
   {
@@ -20,6 +27,10 @@ export const appRoutes: Route[] = [
     path: adminRouterHelper.PATH,
     component: Admin,
     canActivate: [adminGuard],
+  },
+  {
+    path: signinRouterHelper.PATH,
+    component: Signin,
   },
   {
     path: '',

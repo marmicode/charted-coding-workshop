@@ -23,9 +23,7 @@ describe(RecipeRepository.name, () => {
   it('returns undefined for an unknown id', async () => {
     const repository = TestBed.inject(RecipeRepository);
 
-    const result = await firstValueFrom(
-      repository.findById({ id: 'missing' }),
-    );
+    const result = await firstValueFrom(repository.findById({ id: 'missing' }));
 
     expect(result).toBeUndefined();
   });

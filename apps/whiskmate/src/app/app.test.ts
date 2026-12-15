@@ -16,6 +16,14 @@ class MemoryStorage implements LocalStorage {
   getItem(key: string): string | null {
     return this.items().get(key) ?? null;
   }
+
+  removeItem(key: string): void {
+    this.items.update((items) => {
+      const next = new Map(items);
+      next.delete(key);
+      return next;
+    });
+  }
 }
 
 function mealPlanLink(root: ParentNode): HTMLAnchorElement | undefined {

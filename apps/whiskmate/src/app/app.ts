@@ -1,6 +1,13 @@
-import { Component, computed } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 import { adminRouterHelper } from '@whiskmate/admin/feature-admin';
+import { CurrentUser } from '@whiskmate/authz/domain';
+import { signinRouterHelper } from '@whiskmate/authz/feature-signin';
 import { mealPlanRouterHelper } from '@whiskmate/meal-plan/feature-meal-plan';
 import { recipeRouterHelper } from '@whiskmate/recipe/feature-search';
 import { Navbar } from '@whiskmate/shared/ui';
@@ -15,12 +22,25 @@ import { Navbar } from '@whiskmate/shared/ui';
             link.label
           }}</a>
         }
+        @if (currentUser.isSignedIn()) {
+          <button type="button" class="link" (click)="signOut()">
+            SIGN OUT
+          </button>
+        } @else {
+          <a [routerLink]="signinRoute" routerLinkActive="active">SIGN IN</a>
+        }
       </div>
     </wm-navbar>
     <router-outlet />`,
   styles: `
-    a {
+    a,
+    .link {
       color: white;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
       text-decoration: none;
 
       &:hover {
@@ -42,6 +62,11 @@ import { Navbar } from '@whiskmate/shared/ui';
   `,
 })
 export class App {
+  protected currentUser = inject(CurrentUser);
+  private _router = inject(Router);
+
+  signinRoute = signinRouterHelper.signin();
+
   links = computed(() => [
     {
       label: 'SEARCH',
@@ -56,4 +81,9 @@ export class App {
       route: adminRouterHelper.admin(),
     },
   ]);
+
+  signOut() {
+    this.currentUser.signOut();
+    this._router.navigateByUrl('/');
+  }
 }

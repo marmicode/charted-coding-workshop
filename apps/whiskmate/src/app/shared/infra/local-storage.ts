@@ -4,4 +4,5 @@ import { Injectable } from '@angular/core';
 export abstract class LocalStorage {
   abstract setItem(key: string, value: string): void;
   abstract getItem(key: string): string | null;
+  abstract removeItem(key: string): void;
 }

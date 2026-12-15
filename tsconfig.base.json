@@ -21,6 +21,9 @@
       "@whiskmate/authz/domain": [
         "./apps/whiskmate/src/app/authz/domain/index.ts"
       ],
+      "@whiskmate/authz/feature-signin": [
+        "./apps/whiskmate/src/app/authz/feature-signin/index.ts"
+      ],
       "@whiskmate/authz/model": [
         "./apps/whiskmate/src/app/authz/model/index.ts"
       ],

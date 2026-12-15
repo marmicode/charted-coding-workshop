@@ -10,7 +10,14 @@ import { Component } from '@angular/core';
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <ellipse cx="60" cy="98" rx="34" ry="6" fill="currentColor" opacity="0.12" />
+      <ellipse
+        cx="60"
+        cy="98"
+        rx="34"
+        ry="6"
+        fill="currentColor"
+        opacity="0.12"
+      />
       <path
         d="M30 50h60l-4 32c-1 4-5 7-10 7H44c-5 0-9-3-10-7l-4-32z"
         stroke="currentColor"

@@ -17,6 +17,14 @@ class MemoryStorage implements LocalStorage {
   getItem(key: string): string | null {
     return this.items().get(key) ?? null;
   }
+
+  removeItem(key: string): void {
+    this.items.update((items) => {
+      const next = new Map(items);
+      next.delete(key);
+      return next;
+    });
+  }
 }
 
 function buttonByLabel(
@@ -57,9 +65,15 @@ describe(RecipeSearch.name, () => {
 
     const preview = shakshukaPreview(fixture);
     const recipeId = preview?.componentInstance.recipe().id;
-    buttonByLabel(preview?.nativeElement ?? fixture.nativeElement, 'add to meal plan')?.click();
+    buttonByLabel(
+      preview?.nativeElement ?? fixture.nativeElement,
+      'add to meal plan',
+    )?.click();
     await fixture.whenStable();
-    buttonByLabel(preview?.nativeElement ?? fixture.nativeElement, 'wednesday')?.click();
+    buttonByLabel(
+      preview?.nativeElement ?? fixture.nativeElement,
+      'wednesday',
+    )?.click();
     await fixture.whenStable();
 
     expect(assign).toHaveBeenCalledWith({
@@ -74,9 +88,15 @@ describe(RecipeSearch.name, () => {
     await fixture.whenStable();
 
     const preview = shakshukaPreview(fixture);
-    buttonByLabel(preview?.nativeElement ?? fixture.nativeElement, 'add to meal plan')?.click();
+    buttonByLabel(
+      preview?.nativeElement ?? fixture.nativeElement,
+      'add to meal plan',
+    )?.click();
     await fixture.whenStable();
-    buttonByLabel(preview?.nativeElement ?? fixture.nativeElement, 'dismiss')?.click();
+    buttonByLabel(
+      preview?.nativeElement ?? fixture.nativeElement,
+      'dismiss',
+    )?.click();
     await fixture.whenStable();
 
     expect(assign).not.toHaveBeenCalled();
@@ -100,6 +120,8 @@ describe(RecipeSearch.name, () => {
     addButton?.click();
     await fixture.whenStable();
 
-    expect(preview?.nativeElement.querySelector('wm-weekday-picker')).toBeNull();
+    expect(
+      preview?.nativeElement.querySelector('wm-weekday-picker'),
+    ).toBeNull();
   });
 });

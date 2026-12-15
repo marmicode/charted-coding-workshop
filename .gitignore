@@ -60,3 +60,4 @@ __screenshots__/
 .playwright-cli/
 .proofs
 .traces
+.playwright-storage
