@@ -47,4 +47,9 @@ describe(App.name, () => {
     expect(mealPlanIndex).toBe(searchIndex + 1);
     expect(links[mealPlanIndex]?.getAttribute('href')).toBe('/meal-plan');
   });
+
+  it.todo('shows a sign in link in the navbar', () => {
+    // Mount App with the app routes.
+    // Assert the navbar has a "Sign in" link targeting "/sign-in".
+  });
 });

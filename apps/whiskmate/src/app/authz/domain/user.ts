@@ -16,6 +16,13 @@ export class CurrentUser {
     return roles.includes('admin');
   });
 
+  /**
+   * @deprecated 🚧 work in progress
+   */
+  signIn(_params: { username: string }): void {
+    throw new Error(`🚧 work in progress`);
+  }
+
   private _loadUser(): UserProfile | null {
     const storedValue = this._localStorage.getItem(USER_STORAGE_KEY);
 

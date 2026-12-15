@@ -18,6 +18,9 @@
       "@whiskmate/admin/feature-admin": [
         "./apps/whiskmate/src/app/admin/feature-admin/index.ts"
       ],
+      "@whiskmate/authz/feature-sign-in": [
+        "./apps/whiskmate/src/app/authz/feature-sign-in/index.ts"
+      ],
       "@whiskmate/authz/domain": [
         "./apps/whiskmate/src/app/authz/domain/index.ts"
       ],
