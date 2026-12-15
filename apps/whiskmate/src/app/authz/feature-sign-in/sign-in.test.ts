@@ -52,7 +52,7 @@ async function typeUsername(
 }
 
 describe(SignIn.name, () => {
-  it.todo('disables sign in until a username is entered', async () => {
+  it('disables sign in until a username is entered', async () => {
     const fixture = await mountSignIn();
 
     expect(signInButton(fixture.nativeElement)?.disabled).toBe(true);
