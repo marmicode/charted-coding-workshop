@@ -62,7 +62,7 @@ describe(SignIn.name, () => {
     expect(signInButton(fixture.nativeElement)?.disabled).toBe(false);
   });
 
-  it.todo('signs in with the entered username', async () => {
+  it('signs in with the entered username', async () => {
     const fixture = await mountSignIn();
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/sign-in');

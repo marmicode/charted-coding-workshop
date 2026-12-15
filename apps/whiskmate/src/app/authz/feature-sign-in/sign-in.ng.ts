@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
+import { Router } from '@angular/router';
+import { CurrentUser } from '@whiskmate/authz/domain';
 
 /**
  * @deprecated 🚧 work in progress
@@ -16,7 +23,13 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
         (input)="username.set($any($event.target).value)"
       />
     </label>
-    <button type="button" [disabled]="username().trim() === ''">Sign in</button>
+    <button
+      type="button"
+      [disabled]="username().trim() === ''"
+      (click)="signIn()"
+    >
+      Sign in
+    </button>
   `,
   styles: `
     :host {
@@ -27,4 +40,12 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 })
 export class SignIn {
   protected username = signal('');
+
+  private _currentUser = inject(CurrentUser);
+  private _router = inject(Router);
+
+  protected async signIn(): Promise<void> {
+    this._currentUser.signIn({ username: this.username().trim() });
+    await this._router.navigate(['/']);
+  }
 }
