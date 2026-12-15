@@ -48,8 +48,18 @@ describe(App.name, () => {
     expect(links[mealPlanIndex]?.getAttribute('href')).toBe('/meal-plan');
   });
 
-  it.todo('shows a sign in link in the navbar', () => {
-    // Mount App with the app routes.
-    // Assert the navbar has a "Sign in" link targeting "/sign-in".
+  it.todo('shows a sign in link in the navbar', async () => {
+    TestBed.resetTestingModule();
+    TestBed.overrideProvider(LocalStorage, { useValue: new MemoryStorage() });
+    TestBed.configureTestingModule({
+      providers: [provideRouter(appRoutes)],
+    });
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const signInLink = [...fixture.nativeElement.querySelectorAll('a')].find(
+      (link) => link.textContent?.trim().toLowerCase() === 'sign in',
+    );
+    expect(signInLink?.getAttribute('href')).toBe('/sign-in');
   });
 });
