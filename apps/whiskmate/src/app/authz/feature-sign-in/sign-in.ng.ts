@@ -7,9 +7,6 @@ import {
 import { Router } from '@angular/router';
 import { CurrentUser } from '@whiskmate/authz/domain';
 
-/**
- * @deprecated 🚧 work in progress
- */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'wm-sign-in',

@@ -48,7 +48,7 @@ describe(App.name, () => {
     expect(links[mealPlanIndex]?.getAttribute('href')).toBe('/meal-plan');
   });
 
-  it.todo('shows a sign in link in the navbar', async () => {
+  it('shows a sign in link in the navbar', async () => {
     TestBed.resetTestingModule();
     TestBed.overrideProvider(LocalStorage, { useValue: new MemoryStorage() });
     TestBed.configureTestingModule({
