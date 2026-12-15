@@ -20,7 +20,7 @@ If components require context (theme, store, i18n, router), create one shared de
 import { ThemeProvider } from '../theme';
 import { MemoryRouter } from 'react-router-dom';
 
-export function AppScaffold({ children, route = '/' }: { children: React.ReactNode, route?: string }) {
+export function AppScaffold({ children, route = '/' }: { children: React.ReactNode; route?: string }) {
   return (
     <ThemeProvider theme="light">
       <MemoryRouter initialEntries={[route]}>{children}</MemoryRouter>
@@ -46,8 +46,7 @@ Do not build the decorator into the gallery — keeping it in story files makes 
 
 ```tsx
 // src/components/Button.story.tsx
-export const WithTitle = ({ title = 'Default' }: { title?: string }) =>
-  <Button title={title} />;
+export const WithTitle = ({ title = 'Default' }: { title?: string }) => <Button title={title} />;
 ```
 
 ```ts

@@ -3,12 +3,12 @@
 `mount(storyId, props?)` accepts any string id and any serializable props. Two optional layers
 add type checking on top; both are supported and can be mixed in one project.
 
-| | Explicit story type | Gallery types |
-|---|---|---|
-| Call | `mount<typeof WithTitle>('components/Button/WithTitle', { title })` | `mount('acme-ui/components/Button/WithTitle', { title })` |
-| Checks | props and `update()` | props, `update()`, and the id itself (autocomplete, rename safety) |
-| Needs | `import type { WithTitle } from './Button.story'` in the spec | a generated `stories.d.ts` kept in sync by a gallery plugin |
-| Id grammar | any suffix the gallery resolves | full id, prefixed with the package name |
+|            | Explicit story type                                                 | Gallery types                                                      |
+| ---------- | ------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Call       | `mount<typeof WithTitle>('components/Button/WithTitle', { title })` | `mount('acme-ui/components/Button/WithTitle', { title })`          |
+| Checks     | props and `update()`                                                | props, `update()`, and the id itself (autocomplete, rename safety) |
+| Needs      | `import type { WithTitle } from './Button.story'` in the spec       | a generated `stories.d.ts` kept in sync by a gallery plugin        |
+| Id grammar | any suffix the gallery resolves                                     | full id, prefixed with the package name                            |
 
 ## Explicit story type
 
@@ -37,9 +37,7 @@ via module augmentation:
 type StoriesOf<Prefix extends string, Mod> = { [K in keyof Mod & string as `${Prefix}/${K}`]: Mod[K] };
 
 declare module '@playwright/test' {
-  interface Stories extends
-    StoriesOf<'acme-ui/components/Button', typeof import('../../src/components/Button.story')>,
-    StoriesOf<'acme-ui/components/Expandable', typeof import('../../src/components/Expandable.story')> {}
+  interface Stories extends StoriesOf<'acme-ui/components/Button', typeof import('../../src/components/Button.story')>, StoriesOf<'acme-ui/components/Expandable', typeof import('../../src/components/Expandable.story')> {}
 }
 
 export {};
@@ -85,11 +83,10 @@ import type { Plugin } from 'vite';
 
 const storyFile = /\.story\.(tsx|jsx)$/;
 
-export function storyTypes(options: { prefix: string, src: string, outFile: string }): Plugin {
+export function storyTypes(options: { prefix: string; src: string; outFile: string }): Plugin {
   const generate = () => {
     const content = render(listStoryFiles(options.src), options);
-    if (fs.existsSync(options.outFile) && fs.readFileSync(options.outFile, 'utf8') === content)
-      return;
+    if (fs.existsSync(options.outFile) && fs.readFileSync(options.outFile, 'utf8') === content) return;
     fs.writeFileSync(options.outFile, content);
   };
   return {
@@ -100,8 +97,7 @@ export function storyTypes(options: { prefix: string, src: string, outFile: stri
     },
     configureServer(server) {
       const onFile = (file: string) => {
-        if (storyFile.test(file))
-          generate();
+        if (storyFile.test(file)) generate();
       };
       server.watcher.on('add', onFile);
       server.watcher.on('unlink', onFile);
@@ -113,18 +109,16 @@ function listStoryFiles(dir: string): string[] {
   const result: string[] = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
-    if (entry.isDirectory())
-      result.push(...listStoryFiles(file));
-    else if (storyFile.test(entry.name))
-      result.push(file);
+    if (entry.isDirectory()) result.push(...listStoryFiles(file));
+    else if (storyFile.test(entry.name)) result.push(file);
   }
   return result.sort();
 }
 
-function render(files: string[], { prefix, src, outFile }: { prefix: string, src: string, outFile: string }): string {
+function render(files: string[], { prefix, src, outFile }: { prefix: string; src: string; outFile: string }): string {
   const outDir = path.dirname(outFile);
   const posix = (p: string) => p.split(path.sep).join('/');
-  const entries = files.map(file => {
+  const entries = files.map((file) => {
     const id = prefix + '/' + posix(path.relative(src, file)).replace(storyFile, '');
     const specifier = posix(path.relative(outDir, file)).replace(/\.\w+$/, '');
     return `    StoriesOf<'${id}', typeof import('${specifier.startsWith('.') ? specifier : './' + specifier}')>`;
@@ -169,5 +163,5 @@ explicitly in the project's `tsconfig` (`"files": ["playwright/gallery/stories.d
 `tsc` and editors load it.
 
 For `.story.vue` single-file components, map the `default` export to the bare path in
-`StoriesOf` (`K extends 'default' ? Prefix : \`${Prefix}/${K}\``) and rely on `vue-tsc` for the
-SFC's types; a story without inferable props types as `unknown` props, which accepts anything.
+`StoriesOf` (`K extends 'default' ? Prefix : \`${Prefix}/${K}\``) and rely on `vue-tsc`for the
+SFC's types; a story without inferable props types as`unknown` props, which accepts anything.

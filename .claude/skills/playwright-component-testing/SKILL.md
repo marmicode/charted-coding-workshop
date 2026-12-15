@@ -13,7 +13,7 @@ Test components with regular Playwright e2e tests against a small **story galler
 - The **gallery** is a single page you implement to `references/gallery-spec.md`: it exposes `window.mount(params)` / `window.unmount()` that render a story — resolved from your story files (e.g. with `import.meta.glob`) — into `#root`. It is framework-specific and yours to own — there is no template to copy for it.
 - Tests are plain Playwright tests. The built-in **`mount(storyId, props?)` fixture** (from `@playwright/test`) drives the gallery's `window.mount` and returns a `Locator` for the gallery root (`#root`). Scope the queries from there — `component.getByRole('button').click()`, not `component.click()`. Nothing to scaffold for it.
 
-Everything the component needs must be set up *inside the story* (it runs in the browser); everything the test asserts must be observable *through the page* (DOM, URL, network). Where the component takes callbacks, the story creates the state, provides the callbacks and records the state into a hidden form for the test to assert on. `mount(id, props)` passes plain serializable `props` to the story.
+Everything the component needs must be set up _inside the story_ (it runs in the browser); everything the test asserts must be observable _through the page_ (DOM, URL, network). Where the component takes callbacks, the story creates the state, provides the callbacks and records the state into a hidden form for the test to assert on. `mount(id, props)` passes plain serializable `props` to the story.
 
 ## Setup workflow
 
@@ -39,6 +39,7 @@ Everything the component needs must be set up *inside the story* (it runs in the
    ```
 
    Match the port to the dev server. `mount` navigates to `baseURL`, so set `baseURL` to the gallery's URL. `serviceWorkers: 'block'` keeps the app's own service worker from serving cached responses that would shadow your `page.route()` mocks. `reuseContext: true` reuses the browser context across tests in a worker (as the old component-testing runtime did) — a large speedup for component suites. If the config already has projects/webServer, merge instead of replacing.
+
 4. **Write a first story** next to an existing component, modeled on `templates/<react|vue>/Button.story.*`.
 5. **Write a first spec**, modeled on `templates/react/button.spec.ts`, importing `test`/`expect` from `@playwright/test`.
 6. **Run**: `npx playwright test --project=components`. Open `http://localhost:5173/playwright/gallery/index.html` in a browser to eyeball all stories.
@@ -59,10 +60,16 @@ Examples are React; the Vue equivalents differ only in story syntax.
 ```tsx
 export const Stateful = () => {
   const [expanded, setExpanded] = useState(false);
-  return <>
-    <Expandable expanded={expanded} setExpanded={setExpanded} title="Title">Details</Expandable>
-    <form hidden><input data-testid="expanded" readOnly value={String(expanded)} /></form>
-  </>;
+  return (
+    <>
+      <Expandable expanded={expanded} setExpanded={setExpanded} title="Title">
+        Details
+      </Expandable>
+      <form hidden>
+        <input data-testid="expanded" readOnly value={String(expanded)} />
+      </form>
+    </>
+  );
 };
 ```
 
@@ -81,8 +88,7 @@ This keeps the whole scenario in the browser: no callback marshalling, the story
 When a scenario is genuinely parametric (e.g. a boundary-value sweep), pass props as the second argument to `mount`; the gallery hands them to the story as its props. Keep props to plain serializable data — callbacks belong inside the story.
 
 ```tsx
-export const WithTitle = ({ title = 'Default' }: { title?: string }) =>
-  <Button title={title} />;
+export const WithTitle = ({ title = 'Default' }: { title?: string }) => <Button title={title} />;
 ```
 
 ```ts
@@ -127,6 +133,7 @@ Open your gallery URL (`baseURL`) in a browser and call `await window.mount({ st
 
 - **Monorepos / non-`src` layouts**: change the glob and the id derivation in your gallery (`references/gallery-spec.md`) to match, and prefix ids with the package name (`references/typing.md`).
 - **Global providers** (theme, i18n, store, router): create a shared `decorator` helper next to the gallery and wrap components in stories; see `references/react.md` / `references/vue.md`.
+
 ## References
 
 - `references/gallery-spec.md` — the gallery endpoint contract to implement (**start here**).

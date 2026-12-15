@@ -53,10 +53,7 @@ A story that takes per-test props declares them twice: in the setup signature (f
 
 ```ts
 // src/components/Button.story.ts
-export const WithTitle = defineComponent(
-  (props: { title?: string }) => () => h(Button, { title: props.title ?? 'Default' }),
-  { props: ['title'] },
-);
+export const WithTitle = defineComponent((props: { title?: string }) => () => h(Button, { title: props.title ?? 'Default' }), { props: ['title'] });
 ```
 
 `mount` is generic over the story: pass the story type as a template argument to type-check the props (and `update()`):

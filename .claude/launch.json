@@ -4,24 +4,9 @@
     {
       "name": "whiskmate",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "nx",
-        "serve",
-        "502-visual-proof-starter",
-        "--port",
-        "4200"
-      ],
+      "runtimeArgs": ["nx", "serve", "--port", "4200"],
       "port": 4200,
       "url": "http://localhost:4200/meal-plan"
-    },
-    {
-      "name": "start",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "run",
-        "start"
-      ],
-      "port": 3000
     }
   ]
 }
