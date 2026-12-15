@@ -7,5 +7,17 @@
     "network": {
       "allowUnixSockets": ["/tmp/.nx", "~/.nx"]
     }
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.agents/hooks/verify-on-stop.mts\""
+          }
+        ]
+      }
+    ]
   }
 }
