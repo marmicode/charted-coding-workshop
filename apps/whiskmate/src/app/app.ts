@@ -1,6 +1,7 @@
 import { Component, computed } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { adminRouterHelper } from '@whiskmate/admin/feature-admin';
+import { signInRouterHelper } from '@whiskmate/authz/feature-sign-in';
 import { mealPlanRouterHelper } from '@whiskmate/meal-plan/feature-meal-plan';
 import { recipeRouterHelper } from '@whiskmate/recipe/feature-search';
 import { Navbar } from '@whiskmate/shared/ui';
@@ -54,6 +55,10 @@ export class App {
     {
       label: 'ADMIN',
       route: adminRouterHelper.admin(),
+    },
+    {
+      label: 'SIGN IN',
+      route: signInRouterHelper.signIn(),
     },
   ]);
 }

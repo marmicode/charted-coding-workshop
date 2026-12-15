@@ -16,6 +16,12 @@ export class CurrentUser {
     return roles.includes('admin');
   });
 
+  signIn({ username }: { username: string }): void {
+    const user: UserProfile = { username, roles: [] };
+    this._localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+    this._user.set(user);
+  }
+
   private _loadUser(): UserProfile | null {
     const storedValue = this._localStorage.getItem(USER_STORAGE_KEY);
 
