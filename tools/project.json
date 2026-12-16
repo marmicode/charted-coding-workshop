@@ -13,9 +13,6 @@
     "clone-changes": {
       "command": "{projectRoot}/clone-changes.sh"
     },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
     "sanity-check": {
       "command": "node --experimental-strip-types {projectRoot}/sanity-check.ts"
     }
